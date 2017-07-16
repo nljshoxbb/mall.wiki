@@ -19,18 +19,23 @@ http://mirrors.aliyun.com/centos/6.8/isos/x86 64/CenOS-6.8-x86 64-bin-DVD1.iso
 `sudo rpm -ivh jdk-7u80-linux-x64.rpm`
 
 5.jdk配置环境变量
+
 (1) `sudo vim /etc/profile`
+
 (2) 在最下方增加 (JAVA_HOME为安装jdk的路径)
 ```
 export JAVA_HOME=/usr/java/jdk1.7.0_80
 export CLASSPATH=.:$JAVA_HOME/jre/lib/rt.jar:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
 ```
 (3) 在export PATH中添加 $JAVA_HOME/bin
+
 (4) 使配置生效 `source /etc/profile`
+
 (5) 执行 `java -version` 看是否安装成功
 
 ## (二)mysql
 ### 1.安装
+
 (1).安装(是否使用sudo根据具体环境)
 `yum -y install mysql-server`
 
@@ -42,6 +47,7 @@ export CLASSPATH=.:$JAVA_HOME/jre/lib/rt.jar:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/li
 
 ### 2.字符集配置
 (1) `vim /etc/my.cnf`
+
 (2) 添加配置，在[mysqld]节点下添加：
 
 ```
@@ -95,12 +101,17 @@ character-set-server=utf8
 (13)查看进程 `ps aux | grep nginx`
 
 (14)平滑重启 `kill -HUP [Nginx主进程号）]`
+
 ### 2.增加防火墙权限
 (1) sudo vim /etc/sysconfig/iptables
+
 (2) 开放80端口
+
 ### 3.配置
 (1) 进入nginx目录 `cd conf` 创建vhost`sudo mkdir vhost`
+
 (2) `sudo vim nginx.conf` 在HTTPS server上加入`include vhost/*.conf`
+
 (3) 端口转发配置
 ```
 server{
@@ -145,7 +156,7 @@ server {
 }
 ```
 (5) 启动（重启）验证
-	* 启动:${nginx}/sbin/nginx
-	* 重启:${nginx}/sbin/nginx -s reload
+* 启动:${nginx}/sbin/nginx
+* 重启:${nginx}/sbin/nginx -s reload
 
 
